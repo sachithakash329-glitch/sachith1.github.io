@@ -1,0 +1,374 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 800px;
+    width: 90%;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.score {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+}
+
+.lives {
+    display: flex;
+    gap: 10px;
+}
+
+.heart {
+    font-size: 24px;
+    animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+.heart.lost {
+    opacity: 0.3;
+    animation: none;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.2); }
+}
+
+.game-area {
+    position: relative;
+    height: 300px;
+    background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 20%, #B8E6B8 40%, #90EE90 60%, #32CD32 80%, #228B22 100%);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid #4a90e2;
+    margin-bottom: 20px;
+}
+
+/* Creative Background Elements */
+.game-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        /* Mountains */
+        linear-gradient(45deg, transparent 30%, #8B4513 30%, #8B4513 35%, transparent 35%),
+        linear-gradient(-45deg, transparent 30%, #654321 30%, #654321 35%, transparent 35%),
+        linear-gradient(45deg, transparent 60%, #A0522D 60%, #A0522D 65%, transparent 65%),
+        linear-gradient(-45deg, transparent 60%, #8B4513 60%, #8B4513 65%, transparent 65%),
+        /* Sun */
+        radial-gradient(circle at 80% 15%, #FFD700 0%, #FFA500 30%, transparent 40%);
+    z-index: 1;
+}
+
+/* Grass patches */
+.game-area::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 20px,
+            #228B22 20px,
+            #228B22 40px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 10px,
+            transparent 30px,
+            #32CD32 30px,
+            #32CD32 50px
+        );
+    z-index: 2;
+}
+
+.bird {
+    position: absolute;
+    bottom: 60px;
+    left: 50px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #ff4757, #ff3838);
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.bird::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border-radius: 50%;
+    border: 2px solid #333;
+}
+
+.bird::after {
+    content: '😠';
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    font-size: 25px;
+}
+
+.bird.flying {
+    animation: fly 0.6s ease-out;
+}
+
+@keyframes fly {
+    0% { bottom: 60px; }
+    50% { bottom: 220px; }
+    100% { bottom: 60px; }
+}
+
+.tree {
+    position: absolute;
+    bottom: 20px;
+    right: -50px;
+    width: 60px;
+    height: 80px;
+    z-index: 5;
+    animation: moveLeft 2s linear infinite;
+}
+
+.tree::before {
+    content: '🌳';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    font-size: 60px;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.tree::after {
+    content: '🌲';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    font-size: 50px;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes moveLeft {
+    0% { right: -50px; }
+    100% { right: 100%; }
+}
+
+.cloud {
+    position: absolute;
+    top: 20px;
+    right: -120px;
+    width: 100px;
+    height: 60px;
+    z-index: 3;
+    animation: moveCloud 12s linear infinite;
+}
+
+.cloud::before {
+    content: '☁️';
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 60px;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.cloud::after {
+    content: '☁️';
+    position: absolute;
+    top: 10px;
+    right: 0;
+    font-size: 40px;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes moveCloud {
+    0% { right: -120px; }
+    100% { right: 100%; }
+}
+
+/* Additional cloud layers for depth */
+.cloud-layer-2 {
+    animation-duration: 18s !important;
+    top: 40px !important;
+    opacity: 0.7;
+}
+
+.cloud-layer-3 {
+    animation-duration: 25s !important;
+    top: 60px !important;
+    opacity: 0.5;
+}
+
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 20;
+}
+
+.game-over h2 {
+    color: #ff4757;
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-over p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+#restart-btn {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hidden {
+    display: none;
+}
+
+.instructions {
+    background: linear-gradient(45deg, #a8edea, #fed6e3);
+    padding: 20px;
+    border-radius: 15px;
+    color: #333;
+    font-weight: bold;
+}
+
+.instructions p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .game-area {
+        height: 250px;
+    }
+    
+    .bird {
+        width: 40px;
+        height: 40px;
+        left: 30px;
+        bottom: 50px;
+    }
+    
+    .tree {
+        width: 50px;
+        height: 70px;
+    }
+}
+
+/* Particle effects for score */
+.score-popup {
+    position: absolute;
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 20px;
+    pointer-events: none;
+    animation: scoreFloat 1s ease-out forwards;
+    z-index: 15;
+}
+
+@keyframes scoreFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
+
+/* Floating leaves effect */
+.leaf {
+    position: absolute;
+    color: #228B22;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 4;
+    animation: leafFall 4s linear infinite;
+}
+
+@keyframes leafFall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(300px) rotate(360deg);
+        opacity: 0;
+    }
+}
